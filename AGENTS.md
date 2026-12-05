@@ -193,3 +193,8 @@ assistant `Co-authored-by` trailers.
   `/dev/issue/<number>`. Conventions live in the website repo
   [`public/dev/README.md`](https://github.com/moona3k/macparakeet-website/blob/main/public/dev/README.md).
   Link the live URL from the GitHub thread. Skip for typos and one-line fixes.
+
+## Code review notes
+
+- For shared transcription changes, verify that importing supported media still produces usable results through the affected app and CLI entry points, including their handling of cancellation or failure. See the [app transcription entry point](Sources/MacParakeet/Views/Transcription/TranscribeView.swift) and [CLI command](Sources/CLI/Commands/TranscribeCommand.swift).
+- For meeting audio retention changes, check the cutoff boundary, mode changes, and repeat runs against the [retention sweeper tests](Tests/MacParakeetTests/Services/MeetingRecording/MeetingAudioRetentionSweeperTests.swift).
